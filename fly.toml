@@ -1,21 +1,30 @@
-# Optional: only needed if you choose to host Sport Data on fly.io.
-# Change "app" to whatever name you picked when running `fly launch`.
-app = "sport-data"
-primary_region = "fra"   # pick the region closest to you; see: fly platform regions
+# fly.toml app configuration file generated for sport-data-da7hxq on 2026-08-28T20:05:44Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'sport-data-da7hxq'
+primary_region = 'ams'
 
 [build]
 
 [env]
-  PORT = "8080"
-  SPORTDATA_DIR = "/data"   # points the app at the persistent volume below
+  PORT = '8080'
+  SPORTDATA_DIR = '/data'
 
 [[mounts]]
-  source = "sportdata_volume"   # create this first: fly volumes create sportdata_volume --size 1
-  destination = "/data"
+  source = 'sportdata_volume'
+  destination = '/data'
 
 [http_service]
   internal_port = 8080
   force_https = true
-  auto_stop_machines = false
+  auto_stop_machines = 'off'
   auto_start_machines = true
   min_machines_running = 1
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
+  memory_mb = 256
